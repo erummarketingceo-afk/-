@@ -210,3 +210,72 @@
   .col-article blockquote { padding: 18px 20px; font-size: 15px; }
   .col-cta { padding: 26px 24px; }
 }
+
+/* ───── 본문 이미지 클릭 확대 (라이트박스, 7개 칼럼 공통) ───── */
+.col-zoom { cursor: zoom-in; }
+.col-zoom:focus-visible { outline: 3px solid var(--erum-blue-500, #2f6fed); outline-offset: 3px; }
+body.col-lightbox-open { overflow: hidden; }
+
+.col-lightbox {
+  position: fixed; inset: 0; z-index: 3000;
+  display: none; background: rgba(6, 10, 20, 0.92);
+  -webkit-tap-highlight-color: transparent;
+}
+.col-lightbox.is-open { display: block; }
+
+.col-lightbox-stage {
+  position: absolute; inset: 0; overflow: auto;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+  padding: 58px 0 74px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.col-lightbox-img {
+  display: block; margin: auto; flex: 0 0 auto;
+  width: auto; max-width: none; height: auto;
+  background: #fff; border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: zoom-out;
+  user-select: none;
+}
+
+.col-lightbox-bar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  padding: 10px 14px; pointer-events: none;
+}
+.col-lightbox-hint {
+  font-size: 12.5px; color: rgba(255, 255, 255, 0.62); letter-spacing: -0.01em;
+  margin-right: auto; padding-left: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.col-lightbox-close {
+  pointer-events: auto;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.14); color: #fff;
+  font-size: 28px; line-height: 42px; font-weight: 400;
+  cursor: pointer; flex: 0 0 auto;
+  transition: background 140ms ease;
+}
+.col-lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+.col-lightbox-tools {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+  padding: 6px; border-radius: 999px;
+  background: rgba(16, 22, 36, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.col-lightbox-tools button {
+  min-width: 44px; height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 0;
+  background: transparent; color: #fff;
+  font-size: 17px; font-weight: 700; cursor: pointer;
+  transition: background 140ms ease;
+}
+.col-lightbox-tools button:hover { background: rgba(255, 255, 255, 0.14); }
+.col-lightbox-tools button[data-zoom="reset"] { font-size: 13px; font-weight: 600; padding: 0 12px; }
+
+@media (max-width: 640px) {
+  .col-lightbox-hint { display: none; }
+  .col-lightbox-stage { padding: 52px 0 68px; }
+}
