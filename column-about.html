@@ -140,7 +140,6 @@
     </a>
     <nav class="site-nav">
       <a href="index.html#services">서비스</a>
-      <a href="cases.html">성공사례</a>
       <a href="index.html#process">진행 과정</a>
       <a href="blog.html" style="color:var(--erum-blue-500);">대표 칼럼</a>
       <a href="index.html#faq">FAQ</a>
@@ -156,7 +155,6 @@
 
 <nav class="mobile-menu" id="mobileMenu">
   <a href="index.html#services" data-close>서비스</a>
-  <a href="cases.html" data-close>성공사례</a>
   <a href="index.html#process" data-close>진행 과정</a>
   <a href="blog.html" data-close>대표 칼럼</a>
   <a href="index.html#faq" data-close>FAQ</a>
@@ -183,7 +181,7 @@
 
     <article class="col-article about-guide">
 
-      <p class="ab-greet">안녕하세요.<br>이룸마케팅 대표입니다.</p>
+      <p class="ab-greet">안녕하세요,<br>이룸마케팅입니다.</p>
 
       <div class="ab-strip">
         <img class="col-zoom" src="assets/column-about/photo-1.jpg" alt="카카오톡 선물과 고객 반응 캡처 1" loading="lazy">
@@ -310,32 +308,98 @@
         </div>
       </div>
 
-      <p class="ab-center ab-19"><strong>[이룸마케팅 홈페이지]</strong></p>
-
-      <a class="ab-card" href="index.html">
-        <img src="assets/og-image.jpg" alt="이룸마케팅" loading="lazy">
-        <span class="ab-card-body">
-          <strong>매출 안 오르면 100% 환불 — 이룸마케팅</strong>
-          <span class="ab-card-sum">매출 안 오르면 100% 환불. 자신감의 이유를 보여드리겠습니다.</span>
-          <span class="ab-card-url">www.erum-marketing.co.kr</span>
-        </span>
-      </a>
-
     </article>
-
-    <div class="col-cta">
-      <div>
-        <h3>여기까지 읽고도 잘 맞겠다 싶으시면</h3>
-        <p>신청서를 남겨 주세요. 읽고 순서대로 답변드립니다.</p>
-      </div>
-      <a href="index.html#contact" class="btn btn-primary">상담 신청</a>
-    </div>
 
     <div class="col-pager">
       <a href="blog.html">← 칼럼 목록</a>
       <a href="column-refund.html" class="col-pager-next">다음 글: 100% 환불의 이유 →</a>
     </div>
 
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONTACT (메인 페이지 상담 신청서와 동일 폼)
+     ─────────────────────────────────────────────────────────────── -->
+<section class="contact contact--column" id="contact">
+  <div class="container">
+    <div class="contact-heading">
+      <h2>매출 상승의 시작,<br>지금 함께하세요.</h2>
+    </div>
+
+    <div class="contact-card">
+      <form class="contact-form contact-form--2col" id="contactForm"
+            action="https://formspree.io/f/xdegwrze"
+            method="POST">
+        <div class="contact-form-cols">
+          <div class="contact-col">
+            <div class="field">
+              <label>병원명 <span class="req">*</span></label>
+              <input type="text" name="병원명" required>
+            </div>
+            <div class="field">
+              <label>진료 분야 <span class="req">*</span></label>
+              <input type="text" name="진료분야" required>
+            </div>
+            <div class="field">
+              <label>지역 <span class="req">*</span></label>
+              <input type="text" name="지역" required>
+            </div>
+            <div class="field">
+              <label>담당자 성함 <span class="req">*</span></label>
+              <input type="text" name="이름" required>
+            </div>
+            <div class="field">
+              <label>직책 <span class="req">*</span></label>
+              <input type="text" name="직책" placeholder="예: 대표, 실장, 팀장 등" required>
+            </div>
+            <div class="field">
+              <label>연락처 <span class="req">*</span></label>
+              <input type="tel" name="연락처" required>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <div class="field">
+              <label>이메일 <span class="req">*</span></label>
+              <input type="email" name="이메일" required>
+            </div>
+            <div class="field field--grow">
+              <label>문의 내용 <span class="req">*</span></label>
+              <textarea name="문의내용" required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-privacy">
+          <h4>[개인정보 수집 및 이용에 대한 방침]</h4>
+          <p>이룸마케팅은 아래와 같은 목적을 위해 개인정보를 수집 및 이용합니다.</p>
+          <ul>
+            <li>목적: 상담을 위한 이용자 식별</li>
+            <li>항목: 이름, 연락처, 이메일</li>
+            <li>보유기간: 10년</li>
+          </ul>
+        </div>
+
+        <label class="contact-agree">
+          <input type="checkbox" name="동의" required style="width: 16px; height: 16px">
+          <span style="font-weight: 700; text-align: left; line-height: 1.5">개인정보 처리방침에 동의합니다</span>
+        </label>
+
+        <input type="hidden" name="_subject" value="[이룸마케팅] 새 상담 신청">
+        <div class="contact-submit-wrap">
+          <button type="submit" class="btn btn-primary btn-submit-large">상담 신청</button>
+        </div>
+      </form>
+
+      <div class="contact-form form-success" id="formSuccess">
+        <div class="check">
+          <svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>상담 신청이 완료되었습니다</h3>
+        <p>영업일 기준 24시간 내 담당자가 연락드립니다.<br>감사합니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -362,7 +426,6 @@
       <div class="footer-col">
         <h4>회사</h4>
         <ul>
-          <li><a href="cases.html">성공사례</a></li>
           <li><a href="blog.html">대표 칼럼</a></li>
           <li><a href="index.html#contact">문의하기</a></li>
         </ul>

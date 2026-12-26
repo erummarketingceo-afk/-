@@ -182,10 +182,19 @@
 }
 .partners-track {
   display: flex;
-  gap: 56px;
+  gap: 0;
   width: max-content;
-  animation: partners-scroll 50s linear infinite;
+  animation: partners-scroll 90s linear infinite;
   align-items: center;
+}
+/* 트랙 = 동일한 두 그룹(로고 24개씩)의 반복. translateX(-50%)가 정확히 한 그룹 폭이라
+   이음새·빈칸·점프 없이 무한 루프한다. 그룹 폭(약 4700px)이 2560px 화면보다 넓다. */
+.partners-group {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
+  flex: 0 0 auto;
 }
 .partners-marquee--right .partners-track {
   animation-name: partners-scroll-right;
@@ -228,7 +237,8 @@
 @media (max-width: 768px) {
   .partners { padding: 48px 0; }
   .partners-rows { gap: 20px; }
-  .partners-track { gap: 36px; animation-duration: 35s; }
+  .partners-track { animation-duration: 70s; }
+  .partners-group { gap: 36px; padding-right: 36px; }
   .partners-track img { height: 48px; width: 110px; }
 }
 
@@ -508,6 +518,8 @@
 
 /* ───── Contact ───── */
 .contact { background: var(--erum-navy-900); color: #fff; padding: 96px 0; }
+/* 칼럼 하단 상담 신청 폼 — 바로 아래 네이비 푸터와 구분선 */
+.contact--column { border-bottom: 1px solid rgba(255, 255, 255, 0.10); }
 .contact-heading { text-align: center; margin-bottom: 56px; }
 .contact-eyebrow {
   font-size: 15px; font-weight: 500;

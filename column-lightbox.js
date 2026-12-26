@@ -1,9 +1,10 @@
-/* 이룸마케팅 대표 칼럼 — 본문 이미지 클릭 확대(라이트박스)
-   .col-article img.col-zoom 대상. 외부 라이브러리 없이 동작. */
+/* 이룸마케팅 — 이미지 클릭 확대(라이트박스)
+   대상: img.col-zoom (칼럼 본문 이미지), image-slot.col-zoom (메인 실제후기 카드).
+   외부 라이브러리 없이 동작. */
 (function () {
   'use strict';
 
-  var SELECTOR = '.col-article img.col-zoom';
+  var SELECTOR = 'img.col-zoom, image-slot.col-zoom';
   var MIN_SCALE = 1;
   var MAX_SCALE = 3;
   var STEP = 0.25;
@@ -167,19 +168,48 @@
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
+  // 일반 <img> 또는 <image-slot>(shadow DOM 안의 이미지)에서 원본 주소·설명을 꺼낸다.
+  function sourceOf(el) {
+    if (el.tagName === 'IMG') {
+      return { src: el.currentSrc || el.src, alt: el.alt || '' };
+    }
+    var inner = el.shadowRoot && el.shadowRoot.querySelector('img[part="image"]');
+    var src = (inner && (inner.currentSrc || inner.src)) || el.getAttribute('src') || '';
+    if (src && src.charAt(0) !== '/' && !/^https?:/i.test(src)) {
+      src = new URL(src, document.baseURI).href;
+    }
+    return { src: src, alt: el.getAttribute('alt') || '' };
+  }
+
+  function fromControl(e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      var n = path[i];
+      if (!n || !n.tagName) continue;
+      if (n.tagName === 'BUTTON' || (n.getAttribute && n.getAttribute('data-act'))) return true;
+    }
+    return false;
+  }
+
   function init() {
     var imgs = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
     imgs.forEach(function (img) {
+      var info = sourceOf(img);
       img.setAttribute('tabindex', '0');
       img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', (img.alt ? img.alt + ' ' : '') + '확대 보기');
-      img.addEventListener('click', function () {
-        open(img.currentSrc || img.src, img.alt, img);
+      img.setAttribute('aria-label', (info.alt ? info.alt + ' ' : '') + '확대 보기');
+      img.addEventListener('click', function (e) {
+        if (fromControl(e)) return;
+        var cur = sourceOf(img);
+        if (!cur.src) return;
+        open(cur.src, cur.alt, img);
       });
       img.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          open(img.currentSrc || img.src, img.alt, img);
+          var cur = sourceOf(img);
+          if (!cur.src) return;
+          open(cur.src, cur.alt, img);
         }
       });
     });
